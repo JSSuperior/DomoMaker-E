@@ -32,11 +32,44 @@ const DomoForm = (props) => {
         >
             <label htmlFor="name">Name: </label>
             <input id="domoName" type="text" name="name" placeholder="Domo Name" />
+
             <label htmlFor="age">Age: </label>
             <input id="domoAge" type="number" min="0" name="age" />
+
             <label htmlFor="cheeseWheels">Cheese Wheels: </label>
             <input id="domoCheeseWheels" type="number" min="0" name="cheeseWheels" />
             <input className="makeDomoSubmit" type="submit" value="Make Domo" />
+        </form>
+    );
+};
+
+const handleDomoDelete = (e, onDomoAdded) => {
+    e.preventDefault();
+    helper.hideError();
+
+    const name = e.target.querySelector('#deleteName').value;
+
+    if(!name) {
+        helper.handleError('Field required!');
+        return false;
+    }
+
+    helper.sendPost(e.target.action, { name }, onDomoAdded);
+}
+
+const DomoDelete = (props) => {
+    return (
+        <form id="domoDelete"
+        onSubmit={(e) => handleDomoDelete(e, props.triggerReload)}
+        name="domoDelete"
+        action="/delete"
+        method="POST"
+        className="domoDelete" 
+        >
+            <label htmlFor="name">Name: </label>
+            <input id="deleteName" type="text" name="name" placeholder="Domo Name" />
+
+            <input className="deleteDomoSubmit" type="submit" value="Delete Domo" />
         </form>
     );
 };
@@ -86,6 +119,9 @@ const App = () => {
         <div>
             <div id="makeDomo">
                 <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
+            </div>
+            <div id="deleteForm">
+                <DomoDelete triggerReload={() => setReloadDomos(!reloadDomos)} />
             </div>
             <div id="domos">
                 <DomoList domos={[]} reloadDomos={reloadDomos} />

@@ -41,6 +41,24 @@ const makeDomo = async (req, res) => {
     }
 }
 
+const deleteDomo = async (req, res) => {
+    if(!req.body.name) {
+        return res.status(400).json({ error: 'Name is required!' });
+    }
+
+    try {
+        //const item = await Domo.deleteOne(req.body.name);
+        const goner = await Domo.findOneAndDelete({ name: req.body.name });
+
+        if(!goner) {
+            return res.status(400).json({error: `Domo ${req.body.name} not found!`});
+        }
+        return res.status(200).json({ message: `Domo ${req.body.name} deleted!` });
+    } catch (err) {
+        return res.status(500).json({ error: 'An error occured deleting domo!' });
+    }
+}
+
 const getDomos = async (req, res) => {
     try {
         const query = { owner: req.session.account._id };
@@ -56,5 +74,6 @@ const getDomos = async (req, res) => {
 module.exports = {
     makerPage,
     makeDomo,
+    deleteDomo,
     getDomos,
 };
